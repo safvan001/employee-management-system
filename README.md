@@ -46,6 +46,8 @@ employee_management_system/
    ```bash
    python -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
+   # On Linux, activate with:
+   source venv/bin/activate
    ```
 
 3. **Install dependencies**:
