@@ -270,8 +270,6 @@ Tokens are automatically managed by the frontend JavaScript:
 
 - **No JavaScript frameworks**: Pure vanilla JavaScript
 - **AJAX-based**: All form submissions use `fetch` API
-- **Token management**: Automatic JWT token handling
-- **Responsive design**: Works on desktop and mobile
 
 ## Testing with Postman
 
