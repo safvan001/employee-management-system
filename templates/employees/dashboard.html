@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dashboard - Employee Management System{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1>Dashboard</h1>
+    <div class="dashboard-stats">
+        <div class="stat-card">
+            <h3>Total Forms</h3>
+            <p id="totalForms">-</p>
+        </div>
+        <div class="stat-card">
+            <h3>Total Employees</h3>
+            <p id="totalEmployees">-</p>
+        </div>
+    </div>
+    <div class="dashboard-actions">
+        <a href="{% url 'form-builder' %}" class="btn-primary">Create Form</a>
+        <a href="{% url 'employee-create' %}" class="btn-primary">Create Employee</a>
+        <a href="{% url 'employee-list' %}" class="btn-secondary">View Employees</a>
+    </div>
+</div>
+
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}
+
+

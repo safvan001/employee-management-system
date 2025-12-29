@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Create Employee - Employee Management System{% endblock %}
+
+{% block content %}
+<div class="employee-create-container">
+    <h1>Create Employee</h1>
+    
+    <div class="form-group">
+        <label for="selectForm">Select Form Template</label>
+        <select id="selectForm" required>
+            <option value="">-- Select a form --</option>
+        </select>
+    </div>
+    
+    <div id="employeeFormContainer" style="display: none;">
+        <form id="createEmployeeForm">
+            <div id="dynamicFields"></div>
+            <button type="submit" class="btn-primary">Create Employee</button>
+        </form>
+    </div>
+    
+    <div id="errorMessage" class="error-message"></div>
+    <div id="successMessage" class="success-message"></div>
+</div>
+
+<script src="{% static 'js/employee-create.js' %}"></script>
+{% endblock %}
+
+
+
+

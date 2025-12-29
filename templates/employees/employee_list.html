@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Employee List - Employee Management System{% endblock %}
+
+{% block content %}
+<div class="employee-list-container">
+    <h1>Employee List</h1>
+    
+    <div class="search-filters">
+        <div class="form-group">
+            <label for="searchForm">Filter by Form</label>
+            <select id="searchForm">
+                <option value="">All Forms</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="searchQuery">Search</label>
+            <input type="text" id="searchQuery" placeholder="Search employees...">
+        </div>
+        <button onclick="searchEmployees()" class="btn-primary">Search</button>
+        <button onclick="clearSearch()" class="btn-secondary">Clear</button>
+    </div>
+    
+    <div id="employeesList" class="employees-list"></div>
+    
+    <div id="errorMessage" class="error-message"></div>
+</div>
+
+<script src="{% static 'js/employee-list.js' %}"></script>
+{% endblock %}
+
+
+
+

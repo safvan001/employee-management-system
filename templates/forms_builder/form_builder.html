@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Form Builder - Employee Management System{% endblock %}
+
+{% block content %}
+<div class="form-builder-container">
+    <h1>Form Builder</h1>
+    
+    <div class="form-builder-section">
+        <h2>Create New Form</h2>
+        <form id="createFormForm">
+            <div class="form-group">
+                <label for="formName">Form Name</label>
+                <input type="text" id="formName" name="name" required placeholder="e.g., Employee Information Form">
+            </div>
+            <button type="submit" class="btn-primary">Create Form</button>
+        </form>
+    </div>
+    
+    <div class="form-builder-section">
+        <h2>Existing Forms</h2>
+        <div id="formsList"></div>
+    </div>
+    
+    <div id="formEditor" class="form-editor" style="display: none;">
+        <h2>Edit Form: <span id="editingFormName"></span></h2>
+        <div class="form-editor-controls">
+            <button onclick="closeFormEditor()" class="btn-secondary">Close Editor</button>
+        </div>
+        <div id="fieldsContainer" class="fields-container"></div>
+        <div class="add-field-section">
+            <h3>Add New Field</h3>
+            <form id="addFieldForm">
+                <div class="form-group">
+                    <label for="fieldLabel">Field Label</label>
+                    <input type="text" id="fieldLabel" required>
+                </div>
+                <div class="form-group">
+                    <label for="fieldType">Field Type</label>
+                    <select id="fieldType">
+                        <option value="text">Text</option>
+                        <option value="number">Number</option>
+                        <option value="date">Date</option>
+                        <option value="password">Password</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="fieldRequired"> Required
+                    </label>
+                </div>
+                <button type="submit" class="btn-primary">Add Field</button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="errorMessage" class="error-message"></div>
+</div>
+
+<script src="{% static 'js/form-builder.js' %}"></script>
+{% endblock %}
+

@@ -1,0 +1,662 @@
+{
+	"info": {
+		"name": "Employee Management System API",
+		"description": "Complete API collection for Employee Management System with JWT authentication",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{access_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8000",
+			"type": "string"
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "refresh_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "form_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "employee_id",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('access_token', jsonData.tokens.access);",
+									"    pm.collectionVariables.set('refresh_token', jsonData.tokens.refresh);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"admin\",\n    \"email\": \"admin@example.com\",\n    \"password\": \"admin123\",\n    \"password2\": \"admin123\",\n    \"first_name\": \"Admin\",\n    \"last_name\": \"User\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "register", ""]
+						}
+					}
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('access_token', jsonData.tokens.access);",
+									"    pm.collectionVariables.set('refresh_token', jsonData.tokens.refresh);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"admin\",\n    \"password\": \"admin123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "login", ""]
+						}
+					}
+				},
+				{
+					"name": "Get Profile",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/profile/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "profile", ""]
+						}
+					}
+				},
+				{
+					"name": "Change Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"old_password\": \"admin123\",\n    \"new_password\": \"newpassword123\",\n    \"new_password2\": \"newpassword123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/change-password/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "change-password", ""]
+						}
+					}
+				},
+				{
+					"name": "Logout",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    pm.collectionVariables.set('access_token', '');",
+									"    pm.collectionVariables.set('refresh_token', '');",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/logout/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "logout", ""]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Forms",
+			"item": [
+				{
+					"name": "List Forms",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/forms/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "forms", ""]
+						}
+					}
+				},
+				{
+					"name": "Create Form",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('form_id', jsonData.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Employee Information Form\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/forms/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "forms", ""]
+						}
+					}
+				},
+				{
+					"name": "Get Form Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/forms/{{form_id}}/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "forms", "{{form_id}}", ""]
+						}
+					}
+				},
+				{
+					"name": "Update Form",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Updated Form Name\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/forms/{{form_id}}/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "forms", "{{form_id}}", ""]
+						}
+					}
+				},
+				{
+					"name": "Partial Update Form",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Partially Updated Form Name\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/forms/{{form_id}}/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "forms", "{{form_id}}", ""]
+						}
+					}
+				},
+				{
+					"name": "Delete Form",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/forms/{{form_id}}/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "forms", "{{form_id}}", ""]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Form Fields",
+			"item": [
+				{
+					"name": "List Form Fields",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/forms/{{form_id}}/fields/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "forms", "{{form_id}}", "fields", ""]
+						}
+					}
+				},
+				{
+					"name": "Add Field to Form",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"form\": {{form_id}},\n    \"label\": \"Full Name\",\n    \"field_type\": \"text\",\n    \"required\": true,\n    \"order\": 0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/forms/{{form_id}}/fields/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "forms", "{{form_id}}", "fields", ""]
+						}
+					}
+				},
+				{
+					"name": "Add More Fields Example",
+					"request": [
+						{
+							"name": "Add Email Field",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"form\": {{form_id}},\n    \"label\": \"Email\",\n    \"field_type\": \"text\",\n    \"required\": true,\n    \"order\": 1\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/forms/{{form_id}}/fields/",
+									"host": ["{{base_url}}"],
+									"path": ["api", "forms", "{{form_id}}", "fields", ""]
+								}
+							}
+						},
+						{
+							"name": "Add Date of Birth Field",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"form\": {{form_id}},\n    \"label\": \"Date of Birth\",\n    \"field_type\": \"date\",\n    \"required\": false,\n    \"order\": 2\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/forms/{{form_id}}/fields/",
+									"host": ["{{base_url}}"],
+									"path": ["api", "forms", "{{form_id}}", "fields", ""]
+								}
+							}
+						},
+						{
+							"name": "Add Salary Field",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"form\": {{form_id}},\n    \"label\": \"Salary\",\n    \"field_type\": \"number\",\n    \"required\": false,\n    \"order\": 3\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/forms/{{form_id}}/fields/",
+									"host": ["{{base_url}}"],
+									"path": ["api", "forms", "{{form_id}}", "fields", ""]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "Get Field Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/forms/{{form_id}}/fields/1/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "forms", "{{form_id}}", "fields", "1", ""]
+						}
+					}
+				},
+				{
+					"name": "Update Field",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"form\": {{form_id}},\n    \"label\": \"Updated Field Label\",\n    \"field_type\": \"text\",\n    \"required\": true,\n    \"order\": 0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/forms/{{form_id}}/fields/1/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "forms", "{{form_id}}", "fields", "1", ""]
+						}
+					}
+				},
+				{
+					"name": "Partial Update Field",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"label\": \"Partially Updated Field Label\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/forms/{{form_id}}/fields/1/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "forms", "{{form_id}}", "fields", "1", ""]
+						}
+					}
+				},
+				{
+					"name": "Delete Field",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/forms/{{form_id}}/fields/1/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "forms", "{{form_id}}", "fields", "1", ""]
+						}
+					}
+				},
+				{
+					"name": "Update Field Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"field_orders\": {\n        \"1\": 0,\n        \"2\": 1,\n        \"3\": 2\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/forms/{{form_id}}/update-field-order/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "forms", "{{form_id}}", "update-field-order", ""]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Employees",
+			"item": [
+				{
+					"name": "List Employees",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employees/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "employees", ""]
+						}
+					}
+				},
+				{
+					"name": "List Employees (Filter by Form)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employees/?form={{form_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "employees", ""],
+							"query": [
+								{
+									"key": "form",
+									"value": "{{form_id}}"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Search Employees",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employees/?search=John",
+							"host": ["{{base_url}}"],
+							"path": ["api", "employees", ""],
+							"query": [
+								{
+									"key": "search",
+									"value": "John"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Employee",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('employee_id', jsonData.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"form\": {{form_id}},\n    \"field_values\": {\n        \"1\": \"John Doe\",\n        \"2\": \"john@example.com\",\n        \"3\": \"1990-01-01\",\n        \"4\": \"50000\"\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/employees/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "employees", ""]
+						}
+					}
+				},
+				{
+					"name": "Get Employee Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employees/{{employee_id}}/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "employees", "{{employee_id}}", ""]
+						}
+					}
+				},
+				{
+					"name": "Update Employee",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"form\": {{form_id}},\n    \"field_values\": {\n        \"1\": \"Jane Doe\",\n        \"2\": \"jane@example.com\",\n        \"3\": \"1992-05-15\",\n        \"4\": \"60000\"\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/employees/{{employee_id}}/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "employees", "{{employee_id}}", ""]
+						}
+					}
+				},
+				{
+					"name": "Partial Update Employee",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"field_values\": {\n        \"1\": \"Updated Name Only\"\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/employees/{{employee_id}}/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "employees", "{{employee_id}}", ""]
+						}
+					}
+				},
+				{
+					"name": "Delete Employee",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employees/{{employee_id}}/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "employees", "{{employee_id}}", ""]
+						}
+					}
+				}
+			]
+		}
+	]
+}
+
+
+
+

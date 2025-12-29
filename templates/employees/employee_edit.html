@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Edit Employee - Employee Management System{% endblock %}
+
+{% block content %}
+<div class="employee-create-container">
+    <h1>Edit Employee</h1>
+    
+    <div id="employeeFormContainer">
+        <form id="editEmployeeForm">
+            <div id="dynamicFields"></div>
+            <button type="submit" class="btn-primary">Update Employee</button>
+            <a href="{% url 'employee-list' %}" class="btn-secondary" style="margin-left: 1rem;">Cancel</a>
+        </form>
+    </div>
+    
+    <div id="errorMessage" class="error-message"></div>
+    <div id="successMessage" class="success-message"></div>
+</div>
+
+<script>
+    // Pass employee ID from Django template to JavaScript
+    window.EMPLOYEE_ID = {{ employee_id }};
+</script>
+<script src="{% static 'js/employee-edit.js' %}"></script>
+{% endblock %}
+
